@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Maths Puzzles and Riddles</title>
+<style>
+:root{--bg:#eef2f7;--fg:#13233a;--k:#fff;--ac:#2563eb;--ok:#15803d;--bad:#b91c1c;--line:#cbd5e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1626;--fg:#eaf0fb;--k:#1a2640;--line:#2a3a5a;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme=dark]{--bg:#0e1626;--fg:#eaf0fb;--k:#1a2640;--line:#2a3a5a;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:1.05rem/1.5 system-ui,sans-serif}
+main{width:min(34rem,92vw);background:var(--k);border:1px solid var(--line);border-radius:18px;padding:1.5rem}
+h1{margin:0 0 .3rem;font-size:1.5rem}.top{display:flex;justify-content:space-between;color:var(--fg);opacity:.75;font-size:.9rem;margin-bottom:1rem}
+#bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:1.2rem}#bar div{height:100%;width:0;background:var(--ac);border-radius:3px;transition:width .3s}
+#ty{display:inline-block;font-size:.85rem;padding:.15rem .6rem;border-radius:999px;border:1px solid var(--line)}#q{font-size:1.3rem;margin:.8rem 0 1rem}
+form{display:flex;gap:.5rem}input{flex:1;font:inherit;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+button{font:inherit;padding:.7rem 1rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}input:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#fb{min-height:1.6rem;margin:.8rem 0;font-weight:600}.row{display:flex;gap:.5rem}
+</style></head><body><main>
+<h1>Maths Puzzles and Riddles</h1><div class="top"><span id="n"></span><span id="sc"></span></div><div id="bar"><div></div></div>
+<span id="ty"></span><p id="q"></p>
+<form id="f"><input id="a" autocomplete="off" aria-label="Your answer"><button class="p">Check</button></form>
+<div id="fb" aria-live="polite"></div><div class="row"><button id="h">Hint</button><button id="s">Skip</button></div></main>
+<script>
+const P=[['Maths','What comes next: 2, 6, 12, 20, 30, ?',['42'],'Differences go up by 2.'],
+['Maths','Multiply me by 5, add 3, and you get 28. What number am I?',['5'],'Work backwards from 28.'],
+['Maths','If 3 cats catch 3 mice in 3 minutes, how many cats catch 100 mice in 100 minutes?',['3'],'Each cat catches one mouse in 3 minutes.'],
+['Maths','What is 15% of 240?',['36'],'10% is 24.'],
+['Maths','A pen and a cap cost ₹110. The pen costs ₹100 more than the cap. How many rupees is the cap?',['5','5 rupees','₹5'],'It is not 10.'],
+['Riddle','What has keys but cannot open locks?',['keyboard','a keyboard','piano','a piano'],'You may be using one now.'],
+['Riddle','What gets wetter the more it dries?',['towel','a towel'],'Found in a bathroom.'],
+['Riddle','I speak without a mouth and hear without ears. What am I?',['echo','an echo'],'Shout in a canyon.'],
+['Riddle','What has hands but cannot clap?',['clock','a clock','watch','a watch'],'It tells time.'],
+['Riddle','The more of me you take, the more you leave behind. What am I?',['footsteps','footstep','steps','step','footprints'],'Think of walking.']];
+const $=i=>document.getElementById(i);let i=0,s=0,done=false;
+const norm=t=>t.toLowerCase().trim().replace(/[.!]/g,'');
+function load(){if(i>=P.length){$('ty').textContent='Finished';$('q').textContent='You scored '+s+' out of '+P.length+'.';$('f').style.display='none';$('h').textContent='Play again';$('h').onclick=()=>{i=0;s=0;$('f').style.display='';$('h').textContent='Hint';$('h').onclick=hint;load()};$('s').style.display='none';$('fb').textContent='';$('bar').firstChild.style.width='100%';return}
+ $('s').style.display='';$('n').textContent='Question '+(i+1)+' of '+P.length;$('sc').textContent='Score: '+s;$('ty').textContent=P[i][0];$('q').textContent=P[i][1];$('a').value='';$('fb').textContent='';$('fb').style.color='';$('bar').firstChild.style.width=(i/P.length*100)+'%';$('a').focus()}
+function hint(){$('fb').style.color='';$('fb').textContent='Hint: '+P[i][3]}
+$('f').onsubmit=e=>{e.preventDefault();if(P[i][2].includes(norm($('a').value))){s++;$('fb').style.color='var(--ok)';$('fb').textContent='Correct!';setTimeout(()=>{i++;load()},700)}else{$('fb').style.color='var(--bad)';$('fb').textContent='Not quite. Try again or use a hint.'}};
+$('h').onclick=hint;$('s').onclick=()=>{$('fb').textContent='Answer: '+P[i][2][0];setTimeout(()=>{i++;load()},1200)};load();
+</script></body></html>
